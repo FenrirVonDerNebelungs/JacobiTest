@@ -2,7 +2,7 @@ import math
 import numpy as np
 
 def gen1DEigenVector(N, k):
-    first_el = math.sin((1*k*math.pi)/(N+1))
+    first_el = math.sin((k*math.pi)/(N+1)) # 1*k*math.pi
     eigenVec = np.array([first_el])
     for j in range(2,(N+1)):
         cur_el = math.sin((j*k*math.pi)/(N+1))
@@ -13,7 +13,7 @@ def gen1DEigenVecMatrix(N):
     ret_M = gen1DEigenVector(N,1)
     for k in range (2,(N+1)):
         eigenVec = gen1DEigenVector(N,k)
-        ret_M = np.vstack([ret_M,eigenVec])
+        ret_M = np.column_stack([ret_M,eigenVec])
     return ret_M
 
 def gen1DinvEigenVecMatrix(N):
